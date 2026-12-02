@@ -1,0 +1,924 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>NK Resource — офисная мебель под ключ</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: спокойный минимализм — белое поле, одна гарнитура, тонкие разделители вместо карточек, крупные фото, фирменный синий только на действиях. */
+:root{
+  --paper:#FFFFFF; --surface:#F6F7F8; --ink:#121417; --muted:#6C7178; --line:#E7E8EA;
+  --accent:#04409A; --accent-2:#03347D; --accent-ink:#FFFFFF;
+  --signal:#04409A; --hi:#04409A; --on-hi:#FFFFFF; --plan:#F6F7F8; --soft:#F6F7F8;
+  --deep:#121417; --deep-2:#121417; --on-deep:#121417;
+  --f-display:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-body:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"Manrope",system-ui,sans-serif;
+  --r:6px; --maxw:1160px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#0E0F11; --surface:#16181B; --ink:#ECEDEF; --muted:#989DA5; --line:#25282C;
+  --accent:#6A97FF; --accent-2:#8CB0FF; --accent-ink:#0B0C0E; --signal:#6A97FF; --hi:#6A97FF; --on-hi:#0B0C0E;
+  --plan:#16181B; --soft:#16181B; --deep:#ECEDEF; --deep-2:#ECEDEF; --on-deep:#ECEDEF; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#0E0F11; --surface:#16181B; --ink:#ECEDEF; --muted:#989DA5; --line:#25282C;
+  --accent:#6A97FF; --accent-2:#8CB0FF; --accent-ink:#0B0C0E; --signal:#6A97FF; --hi:#6A97FF; --on-hi:#0B0C0E;
+  --plan:#16181B; --soft:#16181B; --deep:#ECEDEF; --deep-2:#ECEDEF; --on-deep:#ECEDEF; color-scheme:dark}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+@media (min-width:860px){body{padding-bottom:0}}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--paper)}
+.wrap{max-width:var(--maxw);margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+h1,h2,h3{text-wrap:balance;margin:0;font-family:var(--f-display);color:var(--ink)}
+h1{font-weight:500;font-size:clamp(32px,4.6vw,56px);line-height:1.06;letter-spacing:-.035em}
+h2{font-weight:500;font-size:clamp(26px,3vw,38px);line-height:1.12;letter-spacing:-.03em}
+h3{font-size:18px;font-weight:600;line-height:1.35;letter-spacing:-.01em}
+h1 em,h2 em{font-style:normal;color:var(--accent)}
+p{margin:0}
+.lead{font-size:clamp(17px,1.5vw,19px);color:var(--muted);max-width:56ch;line-height:1.55}
+.eyebrow{font-size:13px;font-weight:500;color:var(--muted);letter-spacing:0}
+.mono{font-variant-numeric:tabular-nums}
+.micro{font-size:13.5px;color:var(--muted)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+
+/* header */
+.hdr{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hdr .wrap{display:flex;align-items:center;gap:28px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;font-size:16px;letter-spacing:-.02em;white-space:nowrap}
+.logo i{width:24px;height:24px;background:var(--ink);color:var(--paper);border-radius:4px;display:grid;place-items:center;font-style:normal;font-size:10px;font-weight:700}
+.logo small{display:none}
+.nav{display:none;gap:26px}
+.nav a{text-decoration:none;font-size:15px;color:var(--muted);white-space:nowrap;transition:color .15s}
+.nav a:hover,.nav a[aria-current="page"]{color:var(--ink)}
+.hdr-r{margin-left:auto;display:flex;align-items:center;gap:22px}
+.phone{font-size:15px;font-weight:500;text-decoration:none;white-space:nowrap;display:none}
+.phone span{display:none}
+@media (min-width:1000px){.nav{display:flex}}
+@media (min-width:1180px){.phone{display:block}}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;font:600 15px/1 var(--f-body);padding:16px 24px;border-radius:999px;text-decoration:none;transition:background .15s,color .15s;white-space:nowrap}
+.btn-p{background:var(--accent);color:var(--accent-ink)}
+.btn-p:hover{background:var(--accent-2)}
+.btn-g{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.btn-g:hover{box-shadow:inset 0 0 0 1px var(--ink)}
+.btn-s{padding:11px 18px;font-size:14px}
+.hdr .btn{display:none}
+@media (min-width:600px){.hdr .btn{display:inline-flex}}
+
+.mbar{position:fixed;left:0;right:0;bottom:0;z-index:55;background:var(--paper);border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1.6fr;gap:8px;padding:10px max(12px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px))}
+.mbar .btn{padding:14px 10px}
+@media (min-width:860px){.mbar{display:none}}
+
+[data-view]{display:none}
+[data-view].on{display:block}
+section{padding-block:clamp(64px,9vw,128px)}
+.sec-h{display:grid;gap:14px;margin-bottom:48px;max-width:720px}
+.band{background:var(--surface)}
+.grid-bg{background:none}
+
+/* hero */
+.hero{padding-block:clamp(40px,6vw,88px) clamp(56px,7vw,104px)}
+.hero .wrap{display:grid;gap:48px;align-items:center}
+@media (min-width:980px){.hero .wrap{grid-template-columns:1fr 1fr;gap:72px}}
+.hero-t{display:grid;gap:26px;min-width:0}
+.geo{font-size:14px;color:var(--muted)}
+.geo b{display:none}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.proofs{display:flex;flex-wrap:wrap;gap:12px 40px;margin-top:14px;padding-top:26px;border-top:1px solid var(--line)}
+.proofs div{display:grid;gap:2px;min-width:140px;flex:1}
+.proofs strong{font-size:16px;font-weight:600}
+.proofs span{font-size:14px;color:var(--muted);line-height:1.4}
+.hero-img{margin:0;min-width:0}
+.hero-img img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--r);max-width:100%}
+@media (min-width:980px){.hero-img img{aspect-ratio:4/4.6}}
+.hero-img figcaption{font-size:13px;color:var(--muted);margin-top:12px}
+.hero-photo .wrap{align-items:start}
+
+/* plan */
+.plan{margin:0;min-width:0}
+.plan svg{width:100%;height:auto;display:block}
+.plan .room{fill:var(--paper);stroke:var(--ink);stroke-width:1.5;transition:fill .2s}
+.plan g.z{cursor:pointer}
+.plan g.z:hover .room,.plan g.z.hl .room{fill:color-mix(in srgb,var(--accent) 10%,var(--paper))}
+.plan .fur{fill:none;stroke:var(--muted);stroke-width:1}
+.plan .lbl{font:500 10.5px var(--f-body);fill:var(--muted);letter-spacing:.06em}
+.plan .dim{stroke:var(--muted);stroke-width:1;fill:none}
+.plan .dimt{font:500 11px var(--f-body);fill:var(--muted)}
+.plan-cap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:14px;font-size:13px;color:var(--muted)}
+.plan-cap b{color:var(--ink);font-weight:500}
+
+/* routes: list with hairlines */
+.routes{display:grid;grid-template-columns:1fr;border-top:1px solid var(--line)}
+@media (min-width:700px){.routes{grid-template-columns:1fr 1fr}}
+@media (min-width:1100px){.routes{grid-template-columns:repeat(4,1fr)}}
+.route{padding:28px 28px 28px 0;display:flex;flex-direction:column;gap:10px;text-decoration:none;border-bottom:1px solid var(--line)}
+@media (min-width:1100px){.route{border-bottom:0;border-right:1px solid var(--line);padding:32px 28px}.route:first-child{padding-left:0}.route:last-child{border-right:0}}
+.route .k{font-size:13px;color:var(--muted)}
+.route p{color:var(--muted);font-size:15px}
+.route .go{margin-top:auto;font-weight:600;font-size:15px;color:var(--accent);padding-top:10px}
+a.route:hover h3{color:var(--accent)}
+
+/* compare */
+.tbl-w{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:15px}
+th,td{padding:18px 16px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;font-weight:500;color:var(--muted)}
+td:first-child,th:first-child{padding-left:0;color:var(--muted);width:24%}
+.us{color:var(--ink);font-weight:600}
+th.us{color:var(--accent)}
+.no{color:var(--muted)}
+
+/* steps */
+.steps{display:grid;counter-reset:s;border-top:1px solid var(--line)}
+.step{display:grid;grid-template-columns:44px 1fr;column-gap:12px;row-gap:4px;padding:22px 0;border-bottom:1px solid var(--line)}
+.step::before{counter-increment:s;content:counter(s,decimal-leading-zero);grid-row:1/4;font-size:14px;font-weight:500;color:var(--muted);padding-top:2px}
+.step p{color:var(--muted);font-size:15px}
+.step .who{font-size:13px;color:var(--accent)}
+.two{display:grid;gap:48px}
+@media (min-width:900px){.two{grid-template-columns:1fr 1.1fr;gap:80px;align-items:start}}
+
+/* cases */
+.cases{display:grid;gap:56px}
+@media (min-width:900px){.cases{grid-template-columns:1fr 1fr;gap:40px}}
+.case{display:flex;flex-direction:column;gap:22px}
+.case-img{aspect-ratio:16/10;max-width:100%;background:var(--surface);border-radius:var(--r);overflow:hidden;display:grid;place-items:center}
+.case-img svg{width:100%;height:100%}
+.case-b{display:grid;gap:18px}
+.facts{display:flex;gap:32px;flex-wrap:wrap;padding-block:4px}
+.facts div{min-width:90px}
+.facts strong{display:block;font-size:28px;font-weight:500;letter-spacing:-.03em;line-height:1.1}
+.facts span{font-size:13px;color:var(--muted);line-height:1.35;display:block;max-width:150px}
+.kv{display:grid;gap:12px;font-size:15px;margin:0}
+.kv div{display:grid;gap:2px}
+.kv dt{font-size:13px;color:var(--muted)}
+.kv dd{margin:0}
+blockquote{margin:0;padding:0 0 0 18px;border-left:2px solid var(--accent);font-size:16px}
+blockquote cite{display:block;font-style:normal;font-size:13px;color:var(--muted);margin-top:6px}
+
+/* offer */
+.offer{display:grid;gap:40px}
+.stack{display:grid;border-top:1px solid var(--line)}
+.stack div{display:grid;grid-template-columns:1fr auto;gap:16px;padding:20px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.stack .ck{display:none}
+.stack b{display:block;font-weight:600}
+.stack small{display:block;color:var(--muted);font-size:14.5px;margin-top:3px}
+.stack .tag{font-size:13px;color:var(--muted);white-space:nowrap}
+.guar{display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.guar b{display:block;margin-bottom:6px}
+.guar span{font-size:15px;color:var(--muted)}
+
+/* zones */
+.zones{display:grid;gap:36px 24px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.zone{background:none;border:0;padding:0;display:grid;gap:6px;align-content:start;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.zone img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border-radius:var(--r);margin-bottom:10px;max-width:100%;transition:opacity .2s}
+.zone:hover img,.zone.hl img{opacity:.85}
+.zone:hover h3,.zone.hl h3{color:var(--accent)}
+.zone .m{font-size:13px;color:var(--muted);order:3}
+.zone p{font-size:14.5px;color:var(--muted)}
+
+/* gallery */
+.strip{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(220px,28%);gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}
+.strip figure{margin:0;scroll-snap-align:start}
+.strip img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--r)}
+.strip figcaption{font-size:14px;color:var(--ink);margin-top:12px;line-height:1.35}
+.strip figcaption span{display:block;font-size:13px;color:var(--muted)}
+
+/* test-drive */
+.td{display:grid;gap:48px;align-items:start}
+@media (min-width:900px){.td{grid-template-columns:1fr 1.1fr;gap:80px}}
+.td-card{display:grid;border-top:1px solid var(--line)}
+.td-row{display:grid;grid-template-columns:96px 1fr;gap:16px;padding:20px 0;border-bottom:1px solid var(--line)}
+.td-row .d{font-size:14px;font-weight:500;color:var(--accent)}
+.td-row p{font-size:16px;font-weight:500}
+.td-row small{display:block;color:var(--muted);font-size:14.5px;font-weight:400;margin-top:2px}
+
+/* calculator */
+.calc{background:var(--surface);border-radius:var(--r);padding:28px;display:grid;gap:20px}
+.calc label{font-size:14px;font-weight:500;display:grid;gap:8px;color:var(--muted)}
+.calc input{font:500 16px var(--f-body);padding:12px 14px;border:1px solid var(--line);border-radius:var(--r);background:var(--paper);color:var(--ink);max-width:240px}
+.tl{display:grid}
+.tl div{display:grid;grid-template-columns:120px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.tl div:last-child{border-bottom:0}
+.tl .dt{font-size:13.5px;color:var(--muted)}
+.verdict{font-weight:500;font-size:15px;padding-left:14px;border-left:2px solid var(--accent)}
+.verdict.warn{border-left-color:#C98A00}
+
+/* faq */
+.faq{display:grid;border-top:1px solid var(--line);max-width:820px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;padding:22px 44px 22px 0;font-weight:500;font-size:17px;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:4px;top:18px;font-weight:300;font-size:26px;color:var(--muted)}
+.faq details[open] summary::after{content:"−"}
+.faq details p{padding:0 0 22px;color:var(--muted);max-width:64ch}
+
+/* lead form */
+.lead-sec{border-top:1px solid var(--line)}
+.lf{display:grid;gap:48px}
+@media (min-width:900px){.lf{grid-template-columns:.85fr 1.15fr;gap:80px}}
+.lf-side{display:grid;gap:20px;align-content:start}
+.next{display:grid;gap:10px;margin-top:4px}
+.next div{display:grid;grid-template-columns:80px 1fr;gap:12px;font-size:15px}
+.next .n{font-size:13.5px;color:var(--muted);padding-top:1px}
+.contact-card{display:grid;gap:4px;font-size:14.5px;padding-top:20px;border-top:1px solid var(--line)}
+.contact-card .mono{font-size:18px;font-weight:500}
+.copy{font:500 12px var(--f-body);background:none;border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--muted);cursor:pointer;margin-left:8px}
+form.ms{display:grid;gap:24px;min-width:0}
+.prog{display:flex;gap:6px}
+.prog i{height:2px;flex:1;background:var(--line);transition:background .25s}
+.prog i.on{background:var(--accent)}
+.prog-t{font-size:13px;color:var(--muted);display:flex;justify-content:space-between}
+fieldset{border:0;padding:0;margin:0;display:none;gap:16px}
+fieldset.on{display:grid}
+legend{font-weight:500;font-size:22px;letter-spacing:-.02em;padding:0;margin-bottom:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{cursor:pointer}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips span{display:inline-block;padding:12px 18px;border:1px solid var(--line);border-radius:999px;font-size:15px;transition:border-color .15s,background .15s,color .15s}
+.chips label:hover span{border-color:var(--ink)}
+.chips input:checked+span{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+.chips input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+.fld{display:grid;gap:6px;font-size:14px;font-weight:500}
+.fld input{font:400 16px var(--f-body);padding:14px 0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;color:var(--ink);width:100%}
+.fld input:focus{border-bottom-color:var(--ink);outline:none}
+.fld small{font-weight:400;color:var(--muted);font-size:12.5px}
+.row2{display:grid;gap:16px}
+@media (min-width:560px){.row2{grid-template-columns:1fr 1fr}}
+.f-nav{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.back{background:none;border:0;color:var(--muted);font:500 15px var(--f-body);cursor:pointer;padding:10px 0}
+.err{color:#B4432F;font-size:13.5px;min-height:1em}
+.legal{font-size:12.5px;color:var(--muted)}
+.file{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--muted);cursor:pointer;padding:6px 0}
+.file input{position:absolute;opacity:0;width:1px;height:1px}
+.file span:first-of-type{display:none}
+.file [data-fn]{text-decoration:underline;text-underline-offset:3px}
+
+/* chairs */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:32px}
+.filters button{font:500 14px var(--f-body);padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.prods{display:grid;gap:40px 24px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.prod{display:flex;flex-direction:column;gap:14px}
+.prod-img{aspect-ratio:1/1;max-width:100%;background:var(--surface);border-radius:var(--r);overflow:hidden;position:relative}
+.prod-img img{width:100%;height:100%;object-fit:cover;display:block}
+.badge{position:absolute;top:12px;left:12px;font-size:12px;font-weight:500;background:var(--paper);color:var(--ink);padding:5px 10px;border-radius:999px}
+.badge.g{background:var(--paper);color:var(--accent)}
+.prod-b{display:grid;gap:8px;align-content:start}
+.prod-b .for{font-size:13px;color:var(--muted)}
+.specs{font-size:14px;color:var(--muted)}
+.specs span:not(:last-child)::after{content:" · "}
+.price{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.price b{font-weight:600;font-size:16px}
+.price small{color:var(--muted);font-size:12.5px}
+.prod-a{display:flex;gap:8px}
+.prod-a .btn{padding:10px 16px;font-size:14px;flex:1}
+.sel-bar{position:sticky;bottom:calc(88px + env(safe-area-inset-bottom,0px));margin-top:32px;background:var(--ink);color:var(--paper);border-radius:999px;padding:10px 10px 10px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;z-index:5;font-size:14.5px}
+@media (min-width:860px){.sel-bar{bottom:20px}}
+.sel-bar .btn{background:var(--paper);color:var(--ink)}
+
+/* thanks */
+.thx{max-width:680px;display:grid;gap:28px;padding-block:clamp(64px,10vw,128px)}
+.thx .ok-ic{width:48px;height:48px;border-radius:50%;border:1px solid var(--accent);color:var(--accent);display:grid;place-items:center;font-size:20px}
+
+/* strategy */
+.strat-note{background:var(--surface);color:var(--muted);font-size:13.5px;padding:12px 0;border-bottom:1px solid var(--line)}
+.cards3{display:grid;gap:40px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.sc{display:grid;gap:10px;align-content:start;min-width:0;padding-top:20px;border-top:1px solid var(--ink)}
+.sc ul{margin:0;padding-left:18px;display:grid;gap:6px;font-size:14.5px;color:var(--muted)}
+.sc ul b{color:var(--ink);font-weight:600}
+.lvl{display:grid;border-top:1px solid var(--line)}
+.lvl div{display:grid;grid-template-columns:90px 1fr;gap:14px;padding:18px 0;border-bottom:1px solid var(--line);font-size:15px}
+.lvl .l{font-size:13.5px;color:var(--accent);font-weight:500}
+.lvl p{color:var(--muted)}
+.lvl b{color:var(--ink);font-weight:600}
+.chk{display:grid;gap:12px;font-size:15px}
+.chk label{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+.chk input{margin-top:5px;accent-color:var(--accent)}
+.todo{font-size:12px;color:#B07700;margin-left:6px;white-space:nowrap}
+
+/* catalog nav */
+.cat-m{display:inline-flex;font-size:15px;font-weight:600;text-decoration:none;color:var(--ink)}
+@media (min-width:1000px){.cat-m{display:none}}
+.catbar{border-bottom:1px solid var(--line);background:var(--paper)}
+.catbar .wrap{display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none;padding-block:10px}
+.catbar .wrap::-webkit-scrollbar{display:none}
+.catbar .lbl{font-size:13px;color:var(--muted);margin-right:8px;white-space:nowrap}
+.catbar a{white-space:nowrap;text-decoration:none;font-size:14px;color:var(--ink);padding:7px 14px;border-radius:999px;background:var(--surface);transition:background .15s,color .15s}
+.catbar a:hover,.catbar a.on{background:var(--ink);color:var(--paper)}
+.catbar a.all{background:none;color:var(--accent);font-weight:600}
+.cats{display:grid;gap:28px 20px;grid-template-columns:repeat(2,1fr)}
+@media (min-width:760px){.cats{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:1100px){.cats{grid-template-columns:repeat(6,1fr)}}
+.cat{text-decoration:none;display:grid;gap:10px;align-content:start}
+.cat .ph{aspect-ratio:1/1;border-radius:var(--r);overflow:hidden;background:var(--surface);display:grid;place-items:center;max-width:100%}
+.cat .ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.cat:hover .ph img{transform:scale(1.04)}
+.cat .ph svg{width:46%;height:auto;color:var(--muted)}
+.cat b{font-weight:600;font-size:15.5px;line-height:1.3}
+.cat span{font-size:13px;color:var(--muted);margin-top:-6px}
+.cat:hover b{color:var(--accent)}
+.sec-row{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:36px}
+.sec-row .sec-h{margin-bottom:0}
+.sec-row a{color:var(--accent);font-weight:600;text-decoration:none;white-space:nowrap}
+.cat-hero{padding-block:clamp(40px,5vw,72px) 8px}
+.cat-hero .wrap{display:grid;gap:14px}
+.nf{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-top:56px;padding:28px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.nf p{color:var(--muted);max-width:56ch}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px;padding-block:56px}
+footer .wrap{display:grid;gap:32px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+footer b{color:var(--ink);display:block;margin-bottom:10px;font-weight:600}
+footer a{text-decoration:none;display:block;padding:3px 0}
+footer a:hover{color:var(--ink)}
+.proto-tag{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(88px + env(safe-area-inset-bottom,0px));z-index:40;font-size:12.5px;font-weight:500;background:var(--paper);color:var(--muted);border:1px solid var(--line);padding:8px 14px;border-radius:999px;text-decoration:none}
+.proto-tag:hover{color:var(--ink)}
+@media (min-width:860px){.proto-tag{bottom:20px}}
+</style>
+</head><body>
+
+<!-- ============ HEADER ============ -->
+<header class="hdr">
+  <div class="wrap">
+    <a class="logo" href="#home"><i>NK</i><div>NK Resource<small>мебель для офисов · Минск</small></div></a>
+    <nav class="nav" aria-label="Основное меню">
+      <a href="#catalog" data-nav="catalog">Каталог</a>
+      <a href="#office" data-nav="office">Оснащение офиса</a>
+      <a href="#chairs" data-nav="chairs">Кресла для команды</a>
+      <a href="#cases" data-nav="cases">Кейсы</a>
+      <a href="#home" data-jump="testdrive">Тест-драйв</a>
+    </nav>
+    <div class="hdr-r">
+      <a class="cat-m" href="#catalog">Каталог</a>
+      <a class="phone" href="tel:+375293024784">+375 29 302-47-84<span>пн–пт 9:00–18:00</span></a>
+      <a class="btn btn-p btn-s" href="#home" data-jump="lead" data-here>Обсудить проект</a>
+    </div>
+  </div>
+</header>
+<nav class="catbar" aria-label="Каталог"><div class="wrap"><span class="lbl">Каталог:</span><a href="#catalog" data-cat="staff">Кресла для персонала</a><a href="#catalog" data-cat="exec">Кресла для руководителей</a><a href="#catalog" data-cat="meet">Кресла для переговорных</a><a href="#catalog" data-cat="lounge">Лаунж-кресла</a><a href="#catalog" data-cat="soft">Мягкая мебель</a><a href="#catalog" data-cat="booth">Переговорные кабины</a><a class="all" href="#catalog" data-cat="all">Весь каталог →</a></div></nav>
+
+<!-- ======================= HOME ======================= -->
+<main data-view="home">
+  <div class="hero">
+    <div class="wrap">
+      <div class="hero-t">
+        <span class="geo"><b></b>Минск и Беларусь · только для компаний</span>
+        <h1>Оснастим офис мебелью под ключ — от плана до сборки</h1>
+        <p class="lead">Рабочие места, кресла, переговорные, кабинет руководителя и lounge-зоны от одного подрядчика. Один менеджер, одна спецификация, срок в договоре.</p>
+        <div class="ctas">
+          <a class="btn btn-p" href="#office">Получить план и смету</a>
+          <a class="btn btn-g" href="#chairs">Подобрать кресла для команды</a>
+        </div>
+        <div class="proofs">
+          <div><strong>Тест до закупки</strong><span>образец едет в ваш офис, команда пробует</span></div>
+          <div><strong>24–36 мес.</strong><span>гарантия на мебель и работы в договоре</span></div>
+          <div><strong>1 день / 5 дней</strong><span>ответ по задаче / готовый расчёт</span></div>
+        </div>
+      </div>
+      <figure class="hero-img"><img src="img/tree-sofa.jpg" alt="Лаунж-зона с круглым модульным диваном вокруг дерева"></figure>
+      </div>
+    </div>
+  </div>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-row"><div class="sec-h"><span class="eyebrow">Каталог</span><h2>Мебель для офиса по категориям</h2></div><a href="#catalog" data-cat="all">Весь каталог →</a></div>
+      <div class="cats"><a class="cat" href="#catalog" data-cat="staff"><div class="ph"><img src="img/chairs-row.jpg" alt="Кресла для персонала" loading="lazy"></div><b>Кресла для персонала</b><span>эргономика на 8 часов</span></a><a class="cat" href="#catalog" data-cat="exec"><div class="ph"><img src="img/exec-black.jpg" alt="Кресла для руководителей" loading="lazy"></div><b>Кресла для руководителей</b><span>кожа, мультиблок</span></a><a class="cat" href="#catalog" data-cat="meet"><div class="ph"><img src="img/meeting-chairs.jpg" alt="Кресла для переговорных" loading="lazy"></div><b>Кресла для переговорных</b><span>и для посетителей</span></a><a class="cat" href="#catalog" data-cat="lounge"><div class="ph"><img src="img/lounge-chairs.jpg" alt="Лаунж-кресла" loading="lazy"></div><b>Лаунж-кресла</b><span>зоны ожидания и отдыха</span></a><a class="cat" href="#catalog" data-cat="soft"><div class="ph"><img src="img/sofa-pink.jpg" alt="Мягкая мебель" loading="lazy"></div><b>Мягкая мебель</b><span>диваны, модули, пуфы</span></a><a class="cat" href="#catalog" data-cat="booth"><div class="ph"><svg viewBox="0 0 100 120" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"><rect x="18" y="10" width="64" height="100" rx="4"/><path d="M30 22h40v60H30z"/><path d="M38 96h24M50 82v14"/><circle cx="64" cy="54" r="2" fill="currentColor"/></svg></div><b>Переговорные кабины</b><span>звонки и фокус-работа</span></a></div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="sec-h"><span class="eyebrow">С чего начнём</span><h2>Выберите задачу, и мы покажем следующий шаг</h2></div>
+      <div class="routes">
+        <a class="route main" href="#office"><span class="k">новый офис · переезд · расширение</span><h3>Оснастить офис под ключ</h3><p>План расстановки, подбор по зонам, единая спецификация, поставка и сборка.</p><span class="go">Получить план и смету →</span></a>
+        <a class="route" href="#chairs"><span class="k">от 5 кресел</span><h3>Подобрать кресла для команды</h3><p>Сравним модели по эргономике, бюджету и срокам. Привезём образец на тест.</p><span class="go">Получить подборку →</span></a>
+        <a class="route" href="#home" data-jump="zones"><span class="k">переговорная · lounge · кабинет</span><h3>Обновить одну зону</h3><p>Когда весь офис трогать не нужно, а переговорную или зону отдыха — пора.</p><span class="go">Выбрать зону →</span></a>
+        <a class="route" href="#home" data-jump="testdrive"><span class="k">без обязательств</span><h3>Сначала протестировать</h3><p>Образец мебели в вашем офисе. Решение принимаете после теста.</p><span class="go">Условия теста →</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap two" style="align-items:center">
+      <div class="sec-h" style="margin:0"><span class="eyebrow">План до сметы</span><h2>Вы видите офис на плане ещё до того, как что-то заказали</h2><p class="lead">Расставляем мебель по зонам: сколько мест помещается, где переговорная, как проходят люди. Наведите на зону.</p><div class="ctas" style="margin-top:8px"><a class="btn btn-p" href="#office">Получить план для своего офиса</a></div></div>
+      <figure class="plan" style="margin:0" id="j-plan">
+        <svg viewBox="0 0 520 360" role="img" aria-label="План офиса с зонами: рабочая зона, переговорная, кабинет руководителя, фокус-зона, лаунж, ресепшн">
+          <g class="z" data-z="work"><rect class="room" x="20" y="20" width="290" height="190"/>
+            <g class="fur"><rect x="44" y="52" width="56" height="26"/><rect x="44" y="82" width="56" height="26"/><rect x="120" y="52" width="56" height="26"/><rect x="120" y="82" width="56" height="26"/><rect x="196" y="52" width="56" height="26"/><rect x="196" y="82" width="56" height="26"/>
+            <rect x="44" y="132" width="56" height="26"/><rect x="44" y="162" width="56" height="26"/><rect x="120" y="132" width="56" height="26"/><rect x="120" y="162" width="56" height="26"/><rect x="196" y="132" width="56" height="26"/><rect x="196" y="162" width="56" height="26"/></g>
+            <text class="lbl" x="262" y="200" text-anchor="end">РАБОЧАЯ ЗОНА · 24 м.</text></g>
+          <g class="z" data-z="meet"><rect class="room" x="310" y="20" width="190" height="120"/>
+            <rect class="fur" x="355" y="55" width="100" height="44" rx="22"/>
+            <g class="fur"><circle cx="370" cy="47" r="7"/><circle cx="405" cy="47" r="7"/><circle cx="440" cy="47" r="7"/><circle cx="370" cy="107" r="7"/><circle cx="405" cy="107" r="7"/><circle cx="440" cy="107" r="7"/></g>
+            <text class="lbl" x="490" y="132" text-anchor="end">ПЕРЕГОВОРНАЯ</text></g>
+          <g class="z" data-z="boss"><rect class="room" x="310" y="140" width="190" height="110"/>
+            <rect class="fur" x="350" y="170" width="80" height="34"/><circle class="fur" cx="390" cy="218" r="9"/><rect class="fur" x="455" y="160" width="30" height="70"/>
+            <text class="lbl" x="490" y="242" text-anchor="end">КАБИНЕТ РУК.</text></g>
+          <g class="z" data-z="focus"><rect class="room" x="20" y="210" width="110" height="130"/>
+            <rect class="fur" x="38" y="230" width="34" height="34"/><rect class="fur" x="80" y="230" width="34" height="34"/>
+            <text class="lbl" x="30" y="330">ФОКУС</text></g>
+          <g class="z" data-z="lounge"><rect class="room" x="130" y="210" width="180" height="130"/>
+            <path class="fur" d="M150 240h90v20h-70v50h-20z"/><circle class="fur" cx="270" cy="270" r="16"/><circle class="fur" cx="210" cy="292" r="12"/>
+            <text class="lbl" x="300" y="330" text-anchor="end">LOUNGE</text></g>
+          <g class="z" data-z="entry"><rect class="room" x="310" y="250" width="190" height="90"/>
+            <path class="fur" d="M340 275h80v18h-62v28h-18z"/>
+            <text class="lbl" x="490" y="332" text-anchor="end">РЕСЕПШН</text></g>
+          <path class="dim" d="M20 352h480M20 347v10M500 347v10"/>
+          <text class="dimt" x="260" y="349" text-anchor="middle">≈ 300 м²</text>
+          <path class="dim" d="M510 20v320M505 20h10M505 340h10"/>
+        </svg>
+        <figcaption class="plan-cap"><span>Так выглядит <b>план расстановки</b>, который мы готовим до сметы</span><span id="zoneName">наведите на зону</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-h"><span class="eyebrow">Почему один подрядчик</span><h2>Пять поставщиков — это пять сроков, пять счетов и пять «это не к нам»</h2><p class="lead">Когда кресла от одних, столы от других, а диваны от третьих, координация ложится на офис-менеджера. Сравните.</p></div>
+      <div class="tbl-w"><table>
+        <thead><tr><th></th><th>Собирать самим</th><th>Мебельный магазин</th><th class="us">NK Resource</th></tr></thead>
+        <tbody>
+          <tr><td>План расстановки</td><td class="no">нет, «на глаз»</td><td class="no">редко</td><td class="us">готовим до сметы</td></tr>
+          <tr><td>Подбор под задачи команды</td><td class="no">по фото в каталоге</td><td>из своего ассортимента</td><td class="us">любые фабрики, включая Китай</td></tr>
+          <tr><td>Проверка до покупки</td><td class="no">нет</td><td>шоурум</td><td class="us">образец в вашем офисе</td></tr>
+          <tr><td>Кто отвечает за срок</td><td class="no">вы</td><td>каждый за свою часть</td><td class="us">один менеджер, срок в договоре</td></tr>
+          <tr><td>Сборка и установка</td><td class="no">ищете отдельно</td><td>иногда платно</td><td class="us">наши специалисты по плану</td></tr>
+          <tr><td>Документы для бухгалтерии</td><td class="no">пачка счетов</td><td>свой счёт</td><td class="us">один договор и спецификация</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="sec-h"><span class="eyebrow">Отбор на фабриках</span><h2>Мы смотрим мебель вживую до того, как она поедет к вам</h2><p class="lead">Ездим на фабрики, сидим в креслах, проверяем обивку и механизмы. Так в подборку попадает то, за что мы ручаемся.</p></div>
+      <div class="strip">
+        <figure><img src="img/showroom-white.jpg" alt="Светлый шоурум с рабочими местами и креслами" loading="lazy"><figcaption><span>рабочие зоны</span>Столы, кресла и стулья для open space</figcaption></figure>
+        <figure><img src="img/lounge-zone.jpg" alt="Лаунж-зона с яркими диванами и подвесным светом" loading="lazy"><figcaption><span>lounge</span>Модульная мягкая мебель для зон отдыха</figcaption></figure>
+        <figure><img src="img/sofa-pink.jpg" alt="Модульный диван с приставным столиком" loading="lazy"><figcaption><span>неформальные зоны</span>Диваны со столиками и розетками</figcaption></figure>
+        <figure><img src="img/meeting-chairs.jpg" alt="Кресла для переговорных разных цветов" loading="lazy"><figcaption><span>переговорные</span>Кресла под цвет интерьера</figcaption></figure>
+        <figure><img src="img/exec-row.jpg" alt="Ряд кресел руководителя" loading="lazy"><figcaption><span>руководители</span>Кресла для кабинетов</figcaption></figure>
+        <figure><img src="img/bar-chairs.jpg" alt="Барные стулья для кухни и кофе-поинта" loading="lazy"><figcaption><span>кухня</span>Барные стулья и кофе-поинты</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="j-cases">
+    <div class="wrap">
+      <div class="sec-h"><span class="eyebrow">Реальные проекты</span><h2>Не галерея, а задача, решение и срок</h2></div>
+      <div class="cases" data-cases></div>
+      <div class="ctas" style="margin-top:24px"><a class="btn btn-g" href="#cases">Все кейсы подробно</a></div>
+    </div>
+  </section>
+
+  <section class="band" id="j-zones">
+    <div class="wrap two">
+      <div class="sec-h" style="margin:0"><span class="eyebrow">Решения по зонам</span><h2>Обустроим каждое пространство под его функцию</h2><p class="lead">Нажмите на зону, чтобы увидеть её на плане выше и перейти к заявке с уже выбранной задачей.</p></div>
+      <div class="zones">
+        <button class="zone" data-z="work"><img src="img/showroom-white.jpg" alt="Рабочая зона в светлом шоуруме" loading="lazy"><span class="m">столы · кресла · перегородки</span><h3>Рабочая зона</h3><p>Open space и кабинеты, рабочие станции под число сотрудников.</p></button>
+        <button class="zone" data-z="meet"><img src="img/meeting-chairs.jpg" alt="Кресла для переговорной" loading="lazy"><span class="m">стол · кресла · кабины</span><h3>Переговорная</h3><p>Под число участников и формат встреч, включая переговорные кабины.</p></button>
+        <button class="zone" data-z="boss"><img src="img/exec-black.jpg" alt="Кресла для руководителя" loading="lazy"><span class="m">стол · кресло · хранение</span><h3>Кабинет руководителя</h3><p>Представительно и удобно для долгой работы.</p></button>
+        <button class="zone" data-z="focus"><img src="img/staff-orange.jpg" alt="Рабочее кресло" loading="lazy"><span class="m">кабины · модули</span><h3>Фокус-зона</h3><p>Приватные модули для звонков и работы без шума.</p></button>
+        <button class="zone" data-z="lounge"><img src="img/lounge-soft.jpg" alt="Мягкая лаунж-зона" loading="lazy"><span class="m">диваны · пуфы · столики</span><h3>Lounge и кухня</h3><p>Неформальное общение, мягкая мебель с розетками.</p></button>
+        <button class="zone" data-z="entry"><img src="img/tree-sofa.jpg" alt="Зона ожидания с круглым диваном" loading="lazy"><span class="m">стойка · ожидание</span><h3>Входная зона</h3><p>Ресепшн и зона ожидания, первое впечатление о компании.</p></button>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap two">
+      <div class="sec-h" style="margin:0;position:sticky;top:96px"><span class="eyebrow">Что берём на себя</span><h2>Семь шагов, и за каждый понятно, кто отвечает</h2><p class="lead">Вам остаются три решения: согласовать план, утвердить спецификацию и принять офис.</p></div>
+      <div class="steps" data-steps></div>
+    </div>
+  </section>
+
+  <section class="band" id="j-testdrive">
+    <div class="wrap td">
+      <div class="sec-h" style="margin:0"><span class="eyebrow">Тест-драйв мебели</span><h2>Сначала команда сидит, потом вы платите</h2><p class="lead">Самая дорогая ошибка в закупке — 60 кресел, на которых неудобно. Поэтому перед заказом партии мы привозим образец в ваш офис.</p><div class="ctas" style="margin-top:8px"><a class="btn btn-p" href="#chairs" data-jump="lead">Заказать образец на тест</a></div></div>
+      <div class="td-card">
+        <div class="td-row"><span class="d">День 1</span><p>Вы описываете задачу и бюджет<small>Подбираем 2–3 модели и согласуем, какую везти</small></p></div>
+        <div class="td-row"><span class="d">до 14 дн.</span><p>Образец работает в вашем офисе<small>Сотрудники пробуют в обычном рабочем дне, а не 5 минут в шоуруме</small></p></div>
+        <div class="td-row"><span class="d">Решение</span><p>Подошло — фиксируем партию и срок<small>Не подошло — предлагаем альтернативу. Тест ни к чему не обязывает</small></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-h"><span class="eyebrow">Вопросы, которые задают закупщики</span><h2>Частые вопросы</h2></div>
+      <div class="faq" data-faq="common"></div>
+    </div>
+  </section>
+
+  <section class="lead-sec" id="j-lead" data-form="office"></section>
+</main>
+
+<!-- ======================= OFFICE LANDING ======================= -->
+<main data-view="office">
+  <div class="hero hero-photo">
+    <div class="wrap">
+      <div class="hero-t">
+        <span class="geo"><b></b>Комплексное оснащение · Минск</span>
+        <h1>Комплексное оснащение офиса к дате вашего переезда</h1>
+        <p class="lead">Подготовим план расстановки и смету в 2–3 вариантах бюджета. Привезём образцы на тест, поставим, соберём и расставим по плану. Вы общаетесь с одним менеджером.</p>
+        <div class="ctas">
+          <a class="btn btn-p" href="#office" data-jump="lead">Получить план и смету</a>
+          <a class="btn btn-g" href="#office" data-jump="calc">Рассчитать сроки к переезду</a>
+        </div>
+        <p class="micro">Пришлите план помещения или просто опишите задачу. В течение рабочего дня скажем, сможем ли реализовать. Расчёт — до 5 рабочих дней.</p>
+      </div>
+      <div class="calc" id="j-calc">
+        <div><span class="eyebrow">Калькулятор сроков</span><h3 style="margin-top:6px">Когда начинать, чтобы офис был готов вовремя</h3></div>
+        <label for="moveDate">Дата переезда или открытия офиса<input type="date" id="moveDate"></label>
+        <div class="tl" id="tl"></div>
+        <div class="verdict" id="verdict"></div>
+        <p class="micro">Ориентир по средним срокам: производство и поставка 6–8 недель. Точный график фиксируем в договоре.</p>
+      </div>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-h"><span class="eyebrow">Для кого</span><h2>Подходит, если у вас один из этих поводов</h2></div>
+      <div class="routes">
+        <div class="route"><span class="k">повод 1</span><h3>Новый офис или переезд</h3><p>Пустое помещение и дата, к которой всё должно работать.</p></div>
+        <div class="route"><span class="k">повод 2</span><h3>Команда выросла</h3><p>Нужно добавить рабочие места и не потерять стиль офиса.</p></div>
+        <div class="route"><span class="k">повод 3</span><h3>Ремонт и обновление</h3><p>Старая мебель не соответствует уровню компании.</p></div>
+        <div class="route"><span class="k">повод 4</span><h3>Проект от дизайнера</h3><p>Есть спецификация — нужен поставщик, который её реализует.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="offer">
+        <div class="sec-h" style="margin:0"><span class="eyebrow">Что вы получаете</span><h2>Программа «Офис к переезду»</h2><p class="lead">Всё, что обычно приходится собирать у разных поставщиков, в одном договоре.</p></div>
+        <div class="stack">
+          <div><span class="ck">✓</span><span><b>Бриф и замер задачи</b><small>Число сотрудников, сценарии работы, бюджет, сроки, ограничения помещения</small></span><span class="tag">день 1–3</span></div>
+          <div><span class="ck">✓</span><span><b>План расстановки по зонам</b><small>Видно, сколько мест помещается и как ходят люди, ещё до заказа</small></span><span class="tag">до сметы</span></div>
+          <div><span class="ck">✓</span><span><b>Смета в 2–3 вариантах бюджета</b><small>Базовый, оптимальный и представительский. Видно, на чём можно сэкономить</small></span><span class="tag">до 5 раб. дн.</span></div>
+          <div><span class="ck">✓</span><span><b>Тест образцов в вашем офисе</b><small>Ключевые позиции, обычно кресла, команда пробует до закупки</small></span><span class="tag">до 14 дней</span></div>
+          <div><span class="ck">✓</span><span><b>Контроль на производстве</b><small>Проверяем комплектацию до отгрузки, при необходимости лично на фабрике</small></span><span class="tag">фотоотчёт</span></div>
+          <div><span class="ck">✓</span><span><b>Доставка, сборка, расстановка по плану</b><small>Наши специалисты, без поиска сборщиков</small></span><span class="tag">под ключ</span></div>
+          <div><span class="ck">✓</span><span><b>Гарантия и сопровождение</b><small>Дозаказ, замена, гарантийные вопросы — тот же менеджер</small></span><span class="tag">24–36 мес.</span></div>
+        </div>
+        <div class="guar">
+          <div><b>Срок в договоре</b><span>Фиксируем график поставки письменно, а не «примерно через месяц».</span></div>
+          <div><b>Тест без обязательств</b><span>Образец не подошёл — подбираем другой. Вы ничего не должны.</span></div>
+          <div><b>Одна точка ответственности</b><span>Если что-то не так, вы звоните одному человеку.</span></div>
+        </div>
+        <div class="ctas"><a class="btn btn-p" href="#office" data-jump="lead">Получить план и смету</a><a class="btn btn-g" href="#cases">Посмотреть кейс на 300 м²</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap two">
+      <div class="sec-h" style="margin:0"><span class="eyebrow">Этапы</span><h2>Как проходит проект</h2><p class="lead">С датами, а не обещаниями. Средний срок изготовления 6–8 недель, остальное мы делаем параллельно.</p></div>
+      <div class="steps" data-steps></div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="sec-h"><span class="eyebrow">Кейс</span><h2>Как это выглядит на реальном проекте</h2></div>
+      <div class="cases" data-cases="0"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-h"><h2>Вопросы по комплексному оснащению</h2></div>
+      <div class="faq" data-faq="office"></div>
+    </div>
+  </section>
+
+  <section class="lead-sec" data-form="office"></section>
+</main>
+
+<!-- ======================= CHAIRS LANDING ======================= -->
+<main data-view="chairs">
+  <div class="hero">
+    <div class="wrap">
+      <div class="hero-t">
+        <span class="geo"><b></b>Офисные кресла оптом · Минск</span>
+        <h1>Офисные кресла для команды с тестом до закупки</h1>
+        <p class="lead">Подберём 3 модели под количество мест, бюджет и режим работы. Привезём образец: команда пробует до 14 дней, и только потом вы заказываете партию.</p>
+        <div class="ctas">
+          <a class="btn btn-p" href="#chairs" data-jump="lead">Получить подборку за 1 день</a>
+          <a class="btn btn-g" href="#chairs" data-jump="catalog">Смотреть модели</a>
+        </div>
+        <div class="proofs">
+          <div><strong>60 кресел</strong><span>подобрали и поставили IT-компании после теста</span></div>
+          <div><strong>до 14 дней</strong><span>тест образца в обычном рабочем режиме</span></div>
+          <div><strong>6–7 недель</strong><span>поставка партии под заказ</span></div>
+        </div>
+      </div>
+      <figure class="hero-img"><img src="img/chairs-row.jpg" alt="Ряд офисных кресел с сетчатой спинкой разных цветов"><figcaption>Сравниваем модели по регулировкам, а не по фото в каталоге</figcaption></figure>
+    </div>
+  </div>
+
+  <section class="band" id="j-catalog">
+    <div class="wrap">
+      <div class="sec-h"><span class="eyebrow">Модели</span><h2>Добавьте понравившиеся в подборку — пришлём цены на ваш объём</h2><p class="lead">Цена партии зависит от количества и обивки. Отметьте модели, и мы посчитаем под вашу задачу.</p></div>
+      <div class="filters" id="filters">
+        <button aria-pressed="true" data-f="all">Все</button><button aria-pressed="false" data-f="staff">Для персонала</button><button aria-pressed="false" data-f="exec">Для руководителя</button><button aria-pressed="false" data-f="meet">Для переговорных</button><button aria-pressed="false" data-f="mesh">Сетка</button><button aria-pressed="false" data-f="visit">Для посетителей</button>
+      </div>
+      <div class="prods" id="prods"></div>
+      <div class="sel-bar" data-selbar hidden><span data-seltext>В подборке: 0</span><a class="btn btn-s" href="#chairs" data-jump="lead">Запросить цены на подборку</a></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap td">
+      <div class="sec-h" style="margin:0"><span class="eyebrow">Почему с тестом</span><h2>Кресло — это 8 часов в день каждого сотрудника</h2><p class="lead">Неудобное кресло нельзя вернуть после закупки партии. Поэтому сначала одно кресло, потом шестьдесят.</p></div>
+      <div class="td-card">
+        <div class="td-row"><span class="d">Шаг 1</span><p>Отвечаете на 4 вопроса ниже<small>Количество, для кого, режим работы, срок</small></p></div>
+        <div class="td-row"><span class="d">Шаг 2</span><p>Получаете подборку из 3 моделей<small>С регулировками, ценой на ваш объём и сроком поставки</small></p></div>
+        <div class="td-row"><span class="d">Шаг 3</span><p>Образец в офисе до 14 дней<small>Команда пробует в обычном рабочем режиме</small></p></div>
+        <div class="td-row"><span class="d">Шаг 4</span><p>Партия по договору<small>Фиксируем модель, цену и срок поставки</small></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="sec-h"><span class="eyebrow">Кейс</span><h2>60 кресел для международной IT-компании</h2></div>
+      <div class="cases" data-cases="1"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-h"><h2>Вопросы по креслам</h2></div>
+      <div class="faq" data-faq="chairs"></div>
+    </div>
+  </section>
+
+  <section class="lead-sec" data-form="chairs"></section>
+</main>
+
+<!-- ======================= CATALOG ======================= -->
+<main data-view="catalog">
+  <div class="cat-hero">
+    <div class="wrap">
+      <span class="eyebrow">Каталог · цены для юрлиц на ваш объём</span>
+      <h1>Каталог офисной мебели</h1>
+      <p class="lead">Отметьте модели «В подборку» — пришлём цены на ваш объём и сроки поставки в течение рабочего дня. Любую позицию можно сначала протестировать в офисе.</p>
+    </div>
+  </div>
+  <section style="padding-top:32px">
+    <div class="wrap">
+      <div class="filters" id="catFilters">
+        <button aria-pressed="true" data-f="all">Все</button><button aria-pressed="false" data-f="staff">Кресла для персонала</button><button aria-pressed="false" data-f="exec">Кресла для руководителей</button><button aria-pressed="false" data-f="meet">Кресла для переговорных</button><button aria-pressed="false" data-f="lounge">Лаунж-кресла</button><button aria-pressed="false" data-f="soft">Мягкая мебель</button><button aria-pressed="false" data-f="booth">Переговорные кабины</button>
+      </div>
+      <div class="prods" id="catProds"></div>
+      <div class="sel-bar" data-selbar hidden><span data-seltext>В подборке: 0</span><a class="btn btn-s" href="#catalog" data-jump="lead">Запросить цены на подборку</a></div>
+      <div class="nf"><div><h3>Не нашли нужную модель?</h3><p>Подберём по вашему запросу на фабриках Беларуси и Китая и привезём под ключ.</p></div><a class="btn btn-p" href="#catalog" data-jump="lead">Подобрать под задачу</a></div>
+    </div>
+  </section>
+  <section class="lead-sec" data-form="chairs"></section>
+</main>
+
+<!-- ======================= CASES ======================= -->
+<main data-view="cases">
+  <section>
+    <div class="wrap">
+      <div class="sec-h"><span class="eyebrow">Кейсы</span><h1>Реализованные проекты</h1><p class="lead">Каждый кейс отвечает на вопросы закупщика: какая была задача, что сделали, за какой срок и чем подтверждено.</p></div>
+      <div class="cases" data-cases data-full></div>
+    </div>
+  </section>
+  <section class="lead-sec" data-form="office"></section>
+</main>
+
+<!-- ======================= THANKS ======================= -->
+<main data-view="thanks">
+  <div class="wrap thx">
+    <div class="ok-ic">✓</div>
+    <h1>Заявка принята</h1>
+    <p class="lead" id="thxLead">Менеджер свяжется с вами в течение рабочего дня, чтобы уточнить детали.</p>
+    <div class="next">
+      <div><span class="n">сегодня</span><span>Менеджер перезвонит или напишет удобным вам способом и задаст 3–5 уточняющих вопросов</span></div>
+      <div><span class="n">1–5 дней</span><span>Подборка или план расстановки со сметой в нескольких вариантах</span></div>
+      <div><span class="n">далее</span><span>Тест образца в вашем офисе, затем договор с фиксированным сроком</span></div>
+    </div>
+    <div class="contact-card"><span class="micro">Если вопрос срочный, позвоните</span><span class="mono">+375 29 302-47-84</span><span class="micro">info@nk-resource.by</span></div>
+    <div class="ctas"><a class="btn btn-g" href="#cases">Пока ждёте — посмотрите кейсы</a></div>
+  </div>
+</main>
+
+
+
+<footer>
+  <div class="wrap">
+    <div><b>NK Resource</b>ООО «НК РЕСУРС», УНП 193654336<br>220035, г. Минск, ул. Тимирязева, 67, пом. 304-5<br><span style="opacity:.7">Информация на сайте не является публичной офертой</span></div>
+    <div><b>Направления</b><a href="#office">Комплексное оснащение офиса</a><a href="#chairs">Кресла для сотрудников</a><a href="#cases">Кейсы</a><a href="#home" data-jump="testdrive">Тест-драйв мебели</a></div>
+    <div><b>Связаться</b><span class="mono" style="color:var(--ink)">+375 29 302-47-84</span><br>info@nk-resource.by<br><span style="opacity:.7">пн–пт 9:00–18:00</span></div>
+  </div>
+</footer>
+
+<div class="mbar">
+  <a class="btn btn-g" href="tel:+375293024784">Позвонить</a>
+  <a class="btn btn-p" href="#home" data-jump="lead" id="mbarCta">Получить расчёт</a>
+</div>
+
+<script>
+(function(){
+const VIEWS=["home","catalog","office","chairs","cases","thanks"];
+
+/* ---------- data ---------- */
+const CASES=[
+ {tag:"Зоны отдыха и совместной работы", title:"34 предмета мебели для офиса международной компании",
+  facts:[["300 м²","оснащённая площадь в офисе на 1500 м²"],["34","предмета мебели под проект"],["30.12.25","проект сдан в срок"]],
+  task:"Клиент пришёл без готового решения: нужно было разработать расстановку и подобрать мебель для зон отдыха и совместной работы.",
+  did:"Разработали план расстановки, подобрали модели, согласовали обивку с корпоративной палитрой. Встроили розетки в диваны под напольные выводы. Лично проверили мебель на фабрике в Китае до отгрузки. Доставили, собрали, установили.",
+  hard:"После запуска клиент дозаказал позиции. Ускорили производство второй части и объединили с основной поставкой, срок не сдвинулся.",
+  quote:"Поставка была выполнена в согласованные сроки, без замечаний по качеству и комплектации.", plan:true},
+ {tag:"Кресла для команды", title:"Подбор и поставка 60 рабочих кресел для IT-компании",
+  facts:[["60","кресел установлено"],["2 нед.","тест образца в офисе"],["6–7 нед.","поставка партии"]],
+  task:"Клиент тестировал модель другого поставщика и искал альтернативу. В Минске подходящей модели не нашлось.",
+  did:"Продолжили подбор среди фабрик Китая, выбрали модель Flamingo. Сначала привезли одно кресло на 2-недельный тест в офис клиента, после теста утвердили партию.",
+  hard:"Из-за газлифта кресло принимали не все авиарейсы. Нашли подходящий рейс и доставили образец в Минск вовремя.",
+  quote:null, plan:false}
+];
+const STEPS=[
+ ["Консультация и анализ","Число сотрудников, сценарии работы, бюджет, сроки, ограничения помещения.","вы + менеджер · 1 встреча"],
+ ["План расстановки","Расставляем мебель по зонам на плане помещения.","NK Resource"],
+ ["Подбор и тест образцов","Сравниваем модели, привозим образцы ключевых позиций в ваш офис.","NK Resource · вы тестируете"],
+ ["Спецификация и договор","Смета в нескольких вариантах бюджета, фиксированный срок и стоимость.","вы утверждаете"],
+ ["Производство и поставка","Контролируем комплектацию до отгрузки, держим вас в курсе статуса.","NK Resource · 6–8 недель"],
+ ["Сборка и установка","Наши специалисты собирают и расставляют мебель по плану.","NK Resource"],
+ ["Гарантия и сопровождение","Гарантия 24–36 месяцев, дозаказ и замена через того же менеджера.","NK Resource"]
+];
+const FAQ={
+ common:[
+  ["Вы работаете только с компаниями?","Да, основной формат — оснащение офисов и коммерческих пространств для юрлиц и ИП. Работаем по договору, с полным пакетом документов."],
+  ["Сколько стоит оснастить офис?","Зависит от числа рабочих мест, зон и уровня мебели. Поэтому мы готовим смету в нескольких вариантах бюджета: вы видите разницу и выбираете сами. Расчёт — до 5 рабочих дней."],
+  ["Какой срок?","Средний срок изготовления и поставки 6–8 недель. Точный график фиксируем в договоре. Если переезд скоро — воспользуйтесь калькулятором сроков на странице оснащения офиса."],
+  ["Какая гарантия?","Гарантия на мебель и работы прописывается в договоре, обычно от 24 до 36 месяцев."],
+  ["Можно ли заказать мебель по индивидуальному дизайну?","Да. Дорабатываем решения под пространство: размеры, обивку, встроенные розетки и т. п."]
+ ],
+ office:[
+  ["Что нужно, чтобы получить расчёт?","Достаточно описать задачу: сколько сотрудников, какие зоны, к какой дате. Если есть план помещения или проект дизайнера — приложите, ответ будет точнее."],
+  ["У нас уже есть проект от дизайнера. Вы сработаете по нему?","Да, реализуем готовую спецификацию: подберём фабрики, согласуем материалы и возьмём на себя поставку и сборку."],
+  ["Мы не успеваем к дате переезда. Что делать?","Позвоните: часть позиций можно взять из наличия, а остальное поставить вторым этапом. В кейсе на 300 м² мы так объединили дозаказ с основной поставкой без сдвига срока."],
+  ["Работаете ли вы с Китаем?","Да. Подбираем модели на фабриках Китая и лично проверяем мебель перед отгрузкой."],
+  ["Как проходит оплата?","Аванс после подписания договора, остаток по условиям договора. Точная схема обсуждается под проект."]
+ ],
+ chairs:[
+  ["Какое минимальное количество?","Работаем с компаниями, ориентир — от 5 кресел. Образец на тест привозим под реальную закупку."],
+  ["Сколько длится тест и сколько стоит?","Тест длится до 14 дней в обычном рабочем режиме. Условия по доставке образца назовёт менеджер под вашу задачу."],
+  ["Если модели нет в Минске?","Подберём на фабриках Китая, как в кейсе с 60 креслами для IT-компании."],
+  ["Какой срок поставки партии?","Под заказ — 6–7 недель с момента подписания договора и получения аванса. Модели из наличия быстрее."],
+  ["Какая гарантия на кресла?","Срок указывается в договоре, обычно 24–36 месяцев."]
+ ]
+};
+const PRODS=[
+ {n:"Сетка Pro · пример",img:"chairs-row",for:"staff mesh",fl:"для персонала",sp:["сетка","синхромеханизм","поясница","6 цветов"],p:"цена на объём",b:"Хит для open space",g:true,chair:true},
+ {n:"Модель A · пример",img:"staff-orange",for:"staff",fl:"для персонала",sp:["ткань","белый каркас","газлифт кл. 3"],p:"от … BYN",b:"В наличии",chair:true},
+ {n:"Модель B · пример",img:"exec-black",for:"exec",fl:"для руководителя",sp:["экокожа","мультиблок","хром"],p:"от … BYN",b:"Под заказ",chair:true},
+ {n:"Модель C · пример",img:"exec-row",for:"exec",fl:"для руководителя",sp:["экокожа","высокая спинка","5 цветов"],p:"от … BYN",b:"Под заказ",chair:true},
+ {n:"Модель D · пример",img:"meeting-chairs",for:"meet",fl:"для переговорных",sp:["ткань","поворотное","крестовина алюм."],p:"от … BYN",b:"В наличии",chair:true},
+ {n:"Модель E · пример",img:"visitors",for:"meet visit",fl:"для посетителей",sp:["пластик","штабелируется","тележка"],p:"от … BYN",b:"Под заказ",chair:true},
+ {n:"Лаунж-кресло · пример",img:"lounge-chairs",for:"lounge",fl:"лаунж-кресло",sp:["ткань","поворотное","8 цветов"],p:"от … BYN",b:"Под заказ"},
+ {n:"Модульный диван · пример",img:"sofa-pink",for:"soft",fl:"мягкая мебель",sp:["модули","столик","розетки"],p:"от … BYN",b:"Под заказ"},
+ {n:"Мягкая группа · пример",img:"lounge-soft",for:"soft lounge",fl:"мягкая мебель",sp:["букле","диван + кресла"],p:"от … BYN",b:"Под заказ"},
+ {n:"Круглый диван · пример",img:"tree-sofa",for:"soft",fl:"мягкая мебель",sp:["модули","зона ожидания","кашпо"],p:"от … BYN",b:"Под проект"},
+ {n:"Кабина на 1 человека · пример",img:"",for:"booth",fl:"переговорная кабина",sp:["звукоизоляция","вентиляция","свет"],p:"от … BYN",b:"Под заказ"},
+ {n:"Кабина на 4 человека · пример",img:"",for:"booth",fl:"переговорная кабина",sp:["стол на 4","розетки","вентиляция"],p:"от … BYN",b:"Под заказ"}
+];
+const CHAIR_SVG='<svg viewBox="0 0 120 140" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="color:var(--muted)"><path d="M38 12q22-7 44 0l-4 56H42z"/><path d="M28 74q32-10 64 0l-4 12H32z"/><path d="M60 86v28M60 114l-30 12M60 114l30 12M60 114l-14 16M60 114l14 16"/><path d="M34 74V60h-8M86 74V60h8"/></svg>';
+
+/* ---------- render shared ---------- */
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+function caseHTML(c,i,full){
+  const img = c.plan
+   ? '<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" style="fill:var(--plan)"/><g style="stroke:var(--ink);fill:var(--surface)" stroke-width="1.5"><rect x="30" y="30" width="120" height="120"/><rect x="170" y="30" width="120" height="70"/><rect x="170" y="100" width="120" height="50"/></g><g style="stroke:var(--muted);fill:none" stroke-width="1.2"><path d="M45 50h70v18H63v40H45z"/><circle cx="125" cy="110" r="12"/><path d="M185 45h90v16h-90z"/><rect x="190" y="112" width="30" height="26"/><rect x="230" y="112" width="30" height="26"/></g><text x="16" y="172" style="fill:var(--muted);font:500 10px Manrope,sans-serif">ПЛАН РАССТАНОВКИ · ЗОНА 2 · сюда фото «до / после»</text></svg>'
+   : '<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" style="fill:var(--plan)"/>'+[0,1,2,3,4,5].map(k=>'<g transform="translate('+(28+k*46)+',46) scale(.42)">'+CHAIR_SVG.replace(/^<svg[^>]*>|<\/svg>$/g,'')+'</g>').join('')+'<text x="16" y="172" style="fill:var(--muted);font:500 10px Manrope,sans-serif">60 × FLAMINGO · сюда фото установленных кресел</text></svg>';
+  return '<article class="case"><div class="case-img">'+img+'</div><div class="case-b"><span class="eyebrow">Проект 0'+(i+1)+' · '+c.tag+'</span><h3>'+c.title+'</h3>'+
+   '<div class="facts">'+c.facts.map(f=>'<div><strong>'+f[0]+'</strong><span>'+f[1]+'</span></div>').join('')+'</div>'+
+   '<dl class="kv"><div><dt>Задача</dt><dd>'+c.task+'</dd></div>'+(full?'<div><dt>Что сделали</dt><dd>'+c.did+'</dd></div>':'')+'<div><dt>Сложность</dt><dd>'+c.hard+'</dd></div></dl>'+
+   (c.quote?'<blockquote>«'+c.quote+'»<cite>из благодарственного письма клиента</cite></blockquote>':'')+'</div></article>';
+}
+$$("[data-cases]").forEach(el=>{
+  const only=el.getAttribute("data-cases"); const full=el.hasAttribute("data-full")||only!=="";
+  el.innerHTML=CASES.map((c,i)=>(only===""||+only===i)?caseHTML(c,i,full):"").join("");
+  if(only!=="") el.style.gridTemplateColumns="1fr";
+});
+$$("[data-steps]").forEach(el=>{el.innerHTML=STEPS.map(s=>'<div class="step"><h3>'+s[0]+'</h3><p>'+s[1]+'</p><span class="who">'+s[2]+'</span></div>').join("")});
+$$("[data-faq]").forEach(el=>{el.innerHTML=FAQ[el.dataset.faq].map(q=>'<details><summary>'+q[0]+'</summary><p>'+q[1]+'</p></details>').join("")});
+
+/* ---------- products ---------- */
+const sel=new Set();
+const BOOTH='<svg viewBox="0 0 100 120" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"><rect x="18" y="10" width="64" height="100" rx="4"/><path d="M30 22h40v60H30z"/><path d="M38 96h24M50 82v14"/><circle cx="64" cy="54" r="2" fill="currentColor"/></svg>';
+function card(p){const id=PRODS.indexOf(p),on=sel.has(id);
+  return '<article class="prod"><div class="prod-img"><span class="badge'+(p.g?' g':'')+'">'+p.b+'</span>'+(p.img?'<img src="img/'+p.img+'.jpg" alt="'+p.fl+'" loading="lazy">':'<div style="height:100%;display:grid;place-items:center;color:var(--muted)">'+BOOTH.replace('<svg','<svg style="width:38%"')+'</div>')+'</div><div class="prod-b"><span class="for">'+p.fl+'</span><h3>'+p.n+'</h3><div class="specs">'+p.sp.map(s=>'<span>'+s+'</span>').join('')+'</div><div class="price"><b>'+p.p+'</b><small>гарантия в договоре</small></div></div><div class="prod-a"><button class="btn '+(on?'btn-p':'btn-g')+'" data-add="'+id+'">'+(on?'✓ В подборке':'В подборку')+'</button><a class="btn btn-g" href="#'+(p.chair?'chairs':'catalog')+'" data-jump="lead" data-test="'+p.n+'">На тест</a></div></article>';}
+const grids={chairs:{el:"#prods",fb:"#filters",base:p=>p.chair,f:"all"},catalog:{el:"#catProds",fb:"#catFilters",base:()=>true,f:"all"}};
+function render(k){const g=grids[k];$(g.el).innerHTML=PRODS.filter(g.base).filter(p=>g.f==="all"||p.for.split(" ").includes(g.f)).map(card).join("");
+  $$(g.fb+" button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.f===g.f))}
+function setCat(k,f){grids[k].f=f;render(k)}
+Object.keys(grids).forEach(k=>{render(k);$(grids[k].fb).addEventListener("click",e=>{const b=e.target.closest("button");if(b)setCat(k,b.dataset.f)})});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-add]");if(!b)return;const id=+b.dataset.add;sel.has(id)?sel.delete(id):sel.add(id);Object.keys(grids).forEach(render);
+  const txt="В подборке: "+sel.size+" — "+[...sel].map(i=>PRODS[i].n.replace(" · пример","")).join(", ");
+  $$("[data-selbar]").forEach(x=>x.hidden=sel.size===0);$$("[data-seltext]").forEach(x=>x.textContent=txt);});
+/* catalog category links */
+let pendingCat=null;
+document.addEventListener("click",e=>{const a=e.target.closest("a[data-cat]");if(!a)return;pendingCat=a.dataset.cat;
+  if(location.hash==="#catalog"){e.preventDefault();applyCat()}});
+function applyCat(){if(pendingCat){setCat("catalog",pendingCat);pendingCat=null}
+  const f=grids.catalog.f;$$(".catbar a[data-cat]").forEach(a=>a.classList.toggle("on",location.hash==="#catalog"&&a.dataset.cat===f&&f!=="all"))}
+$("#catFilters").addEventListener("click",()=>applyCat());
+
+/* ---------- multi-step forms ---------- */
+const FORMS={
+ office:{h:"Получите план расстановки и смету",sub:"4 коротких вопроса — и менеджер придёт с конкретикой, а не с «расскажите о себе».",cta:"Получить план и смету",goal:"lead_office",
+  steps:[
+   {q:"Что нужно оснастить?",multi:true,name:"what",o:["Весь офис","Рабочие места","Переговорная","Кабинет руководителя","Lounge / кухня","Ресепшн","Кресла"]},
+   {q:"Сколько рабочих мест?",name:"size",o:["до 10","10–30","30–60","60–150","больше 150"]},
+   {q:"Когда офис должен быть готов?",name:"when",o:["в течение месяца","1–2 месяца","3+ месяца","пока присматриваемся"]}
+  ],file:true},
+ chairs:{h:"Получите подборку из 3 моделей",sub:"Ответьте на 4 вопроса — пришлём модели с ценой на ваш объём в течение рабочего дня.",cta:"Получить подборку",goal:"lead_chairs",
+  steps:[
+   {q:"Для кого кресла?",multi:true,name:"for",o:["Сотрудники","Руководители","Переговорная","Посетители"]},
+   {q:"Сколько кресел нужно?",name:"qty",o:["5–10","10–30","30–60","60+"]},
+   {q:"Сколько часов в день в кресле?",name:"mode",o:["8+ часов, нужна эргономика","4–6 часов","встречи и переговоры"]},
+  ],file:false}
+};
+let fid=0;
+function buildForm(sec){
+  const k=sec.dataset.form, F=FORMS[k]; const id="f"+(fid++); const total=F.steps.length+1;
+  const side='<div class="lf-side"><span class="eyebrow">Заявка</span><h2>'+F.h+'</h2><p class="lead">'+F.sub+'</p><div class="next"><div><span class="n">сегодня</span><span>менеджер свяжется удобным способом</span></div><div><span class="n">1–5 дней</span><span>'+(k==="chairs"?'подборка и образец на тест':'план расстановки и смета в вариантах')+'</span></div><div><span class="n">без</span><span>обязательств и навязчивых звонков</span></div></div><div class="contact-card"><span class="micro">Удобнее позвонить?</span><span><span class="mono">+375 29 302-47-84</span><button class="copy" type="button" data-copy="+375293024784">копировать</button></span><span class="micro">info@nk-resource.by</span></div></div>';
+  let fs=F.steps.map((s,i)=>'<fieldset data-i="'+i+'"'+(i===0?' class="on"':'')+'><legend>'+s.q+'</legend><div class="chips">'+s.o.map((o,j)=>'<label><input type="'+(s.multi?'checkbox':'radio')+'" name="'+s.name+'" id="'+id+s.name+j+'" value="'+o+'"><span>'+o+'</span></label>').join('')+'</div></fieldset>').join('');
+  fs+='<fieldset data-i="'+F.steps.length+'"><legend>Куда прислать '+(k==="chairs"?'подборку':'расчёт')+'?</legend><div class="row2"><label class="fld" for="'+id+'name">Имя<input id="'+id+'name" autocomplete="name" placeholder="Анна"></label><label class="fld" for="'+id+'co">Компания <small>необязательно</small><input id="'+id+'co" autocomplete="organization" placeholder="ООО «…»"></label></div><label class="fld" for="'+id+'ph">Телефон, Telegram или email<input id="'+id+'ph" autocomplete="tel" inputmode="tel" placeholder="+375 29 …"><small>Одно поле — любой удобный контакт</small></label>'+
+   (F.file?'<label class="file" for="'+id+'file"><input type="file" id="'+id+'file" accept=".pdf,.dwg,.png,.jpg,.jpeg"><span>📎</span><span data-fn>Приложить план помещения или ТЗ (необязательно)</span></label>':'')+
+   '<p class="legal">Нажимая кнопку, вы соглашаетесь с политикой конфиденциальности.</p></fieldset>';
+  sec.innerHTML='<div class="wrap lf">'+side+'<form class="ms" id="'+id+'" novalidate><div><div class="prog">'+Array.from({length:total},(_,i)=>'<i'+(i===0?' class="on"':'')+'></i>').join('')+'</div><div class="prog-t" style="margin-top:8px"><span data-st>Шаг 1 из '+total+'</span><span>~30 секунд</span></div></div>'+fs+'<p class="err" data-err></p><div class="f-nav"><button type="button" class="back" data-back hidden>← Назад</button><button type="submit" class="btn btn-p" data-next style="margin-left:auto">Дальше →</button></div></form></div>';
+  const form=sec.querySelector("form"); let cur=0;
+  const show=()=>{$$("fieldset",form).forEach((f,i)=>f.classList.toggle("on",i===cur));$$(".prog i",form).forEach((p,i)=>p.classList.toggle("on",i<=cur));
+    $("[data-st]",form).textContent="Шаг "+(cur+1)+" из "+total;$("[data-back]",form).hidden=cur===0;$("[data-next]",form).textContent=cur===total-1?F.cta:"Дальше →";$("[data-err]",form).textContent="";};
+  form.addEventListener("change",e=>{ if(e.target.type==="radio"&&cur<total-1){setTimeout(()=>{cur++;show()},180)}
+    if(e.target.type==="file"){$("[data-fn]",form).textContent=e.target.files[0]?e.target.files[0].name:"Приложить план помещения или ТЗ (необязательно)"}});
+  $("[data-back]",form).addEventListener("click",()=>{cur--;show()});
+  form.addEventListener("submit",e=>{e.preventDefault();
+    if(cur<total-1){const fsx=$$("fieldset",form)[cur]; if(!fsx.querySelector("input:checked")){$("[data-err]",form).textContent="Выберите хотя бы один вариант";return} cur++;show();return}
+    const ph=$("#"+id+"ph").value.trim(); if(ph.length<5){$("[data-err]",form).textContent="Оставьте телефон, Telegram или email, чтобы мы могли ответить";$("#"+id+"ph").focus();return}
+    $("#thxLead").textContent=k==="chairs"?"Подборку из 3 моделей с ценой на ваш объём пришлём в течение рабочего дня.":"Менеджер свяжется с вами в течение рабочего дня и уточнит детали для плана и сметы.";
+    form.reset();cur=0;show();location.hash="thanks";});
+  sec._form=form;
+}
+$$("[data-form]").forEach(buildForm);
+
+document.addEventListener("click",e=>{
+  const c=e.target.closest("[data-copy]"); if(c){const t=c.dataset.copy;const done=()=>{c.textContent="скопировано"};
+    try{navigator.clipboard.writeText(t).then(done,()=>{})}catch(_){}}
+  const t=e.target.closest("[data-test]"); if(t){setTimeout(()=>{const f=$('[data-view="chairs"] form');const box=f&&f.querySelector('input[value="Сотрудники"]');if(box&&!box.checked){box.checked=true}},50)}
+});
+
+/* ---------- zone highlight ---------- */
+const ZN={work:"Рабочая зона",meet:"Переговорная",boss:"Кабинет руководителя",focus:"Фокус-зона",lounge:"Lounge",entry:"Ресепшн"};
+function hl(z){$$(".plan g.z").forEach(g=>g.classList.toggle("hl",g.dataset.z===z));$$(".zone").forEach(b=>b.classList.toggle("hl",b.dataset.z===z));const n=$("#zoneName");if(n)n.textContent=z?ZN[z]:"наведите на зону"}
+$$(".plan g.z").forEach(g=>{g.addEventListener("mouseenter",()=>hl(g.dataset.z));g.addEventListener("mouseleave",()=>hl(null));g.addEventListener("click",()=>{hl(g.dataset.z);jump("zones")})});
+$$(".zone").forEach(b=>{b.addEventListener("mouseenter",()=>hl(b.dataset.z));b.addEventListener("click",()=>{hl(b.dataset.z);
+  const f=$('[data-view="home"] form');const map={work:"Рабочие места",meet:"Переговорная",boss:"Кабинет руководителя",focus:"Рабочие места",lounge:"Lounge / кухня",entry:"Ресепшн"};
+  const box=f.querySelector('input[value="'+map[b.dataset.z]+'"]');if(box)box.checked=true;jump("lead")})});
+
+/* ---------- calculator ---------- */
+const md=$("#moveDate"); const fmt=d=>d.toLocaleDateString("ru-RU",{day:"numeric",month:"long"});
+const add=(d,days)=>{const x=new Date(d);x.setDate(x.getDate()+days);return x};
+const today=new Date();today.setHours(0,0,0,0);
+md.value=add(today,84).toISOString().slice(0,10);
+function calc(){
+  const m=new Date(md.value+"T00:00:00"); if(isNaN(m)) return;
+  const install=add(m,-4), ship=add(install,-56), contract=add(ship,-7), test=add(contract,-14), start=add(test,-5);
+  $("#tl").innerHTML=[["до "+fmt(start),"Заявка, бриф и план расстановки"],["до "+fmt(test),"Тест образцов в офисе"],["до "+fmt(contract),"Договор и аванс"],[fmt(contract)+" – "+fmt(install),"Производство и поставка, 6–8 нед."],[fmt(m),"Сборка завершена, офис готов"]].map(r=>'<div><span class="dt">'+r[0]+'</span><span>'+r[1]+'</span></div>').join("");
+  const v=$("#verdict"), lag=Math.round((start-today)/864e5);
+  if(lag>=7){v.className="verdict ok";v.textContent="Успеваете. Запас — "+Math.floor(lag/7)+" нед. Начните подбор до "+fmt(start)+", чтобы не платить за срочность.";}
+  else if(lag>=-21){v.className="verdict warn";v.textContent="Сроки сжатые. Успеть можно, если часть позиций взять из наличия — оставьте заявку сегодня.";}
+  else {v.className="verdict warn";v.textContent="Под заказ уже не успеть, но мы подберём мебель из наличия и поставим остальное вторым этапом. Позвоните нам.";}
+}
+md.addEventListener("input",calc);calc();
+
+/* ---------- router ---------- */
+let pendingJump=null;
+function jump(name){const v=$("[data-view].on");const el=v&&(v.querySelector("#j-"+name)||(name==="lead"?v.querySelector(".lead-sec"):null));if(el)el.scrollIntoView({behavior:"smooth",block:"start"})}
+function route(){
+  let h=location.hash.replace("#",""); if(!VIEWS.includes(h)) h="home";
+  $$("[data-view]").forEach(v=>v.classList.toggle("on",v.dataset.view===h));
+  $$("[data-nav]").forEach(a=>a.toggleAttribute("aria-current",a.dataset.nav===h)); $$("[data-nav]").forEach(a=>{if(a.dataset.nav===h)a.setAttribute("aria-current","page")});
+  $("#mbarCta").textContent=(h==="chairs"||h==="catalog")?"Получить подборку":"Получить расчёт"; $("#mbarCta").setAttribute("href","#"+(["office","chairs","catalog"].includes(h)?h:"home"));
+  if(h==="catalog")applyCat(); else $$(".catbar a").forEach(a=>a.classList.remove("on"));
+  if(pendingJump){const j=pendingJump;pendingJump=null;setTimeout(()=>jump(j),30)} else window.scrollTo(0,0);
+  document.title=({home:"NK Resource — офисная мебель под ключ",catalog:"Каталог · NK Resource",office:"Оснащение офиса · NK Resource",chairs:"Кресла для команды · NK Resource",cases:"Кейсы · NK Resource",thanks:"Заявка принята · NK Resource"})[h];
+}
+document.addEventListener("click",e=>{const a=e.target.closest("a[data-jump]");if(!a)return;const target=(a.getAttribute("href")||"").replace("#","");const cur=$("[data-view].on").dataset.view;
+  if(target===cur||!target||(a.hasAttribute("data-here")&&$("[data-view].on .lead-sec"))){e.preventDefault();jump(a.dataset.jump)} else {pendingJump=a.dataset.jump}});
+$("#mbarCta").addEventListener("click",e=>{const target=$("#mbarCta").getAttribute("href").slice(1);const cur=$("[data-view].on").dataset.view;if(target===cur){e.preventDefault();jump("lead")}else pendingJump="lead"});
+window.addEventListener("hashchange",route); route();
+})();
+</script>
+
+</body></html>
